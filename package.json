@@ -1,0 +1,26 @@
+{
+  "name": "CareNest",
+  "version": "1.0.0",
+  "private": true,
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "lint": "eslint apps/patient apps/api packages --max-warnings 0",
+    "typecheck": "pnpm -r --if-present run typecheck",
+    "test": "pnpm -r --if-present run test",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "packageManager": "pnpm@12.29.0",
+  "type": "module",
+  "devDependencies": {
+    "eslint": "^9.39.0",
+    "prettier": "^3.10.3",
+    "turbo": "^2.11.16",
+    "typescript": "~6.0.3",
+    "eslint-config-expo": "~58.0.4"
+  }
+}

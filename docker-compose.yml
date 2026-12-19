@@ -1,0 +1,28 @@
+# Local Postgres + PostGIS and Redis (Valkey) for apps/api. Start with: docker compose up -d
+services:
+  postgres:
+    image: postgis/postgis:18-3.6
+    platform: linux/amd64 # no arm64 build exists; Docker Desktop emulates it on Apple silicon
+    environment:
+      POSTGRES_USER: carenest
+      POSTGRES_PASSWORD: carenest
+      POSTGRES_DB: carenest
+    ports: ["127.0.0.1:5432:5432"]
+    volumes: [postgres:/var/lib/postgresql]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U carenest -d carenest"]
+      interval: 5s
+      retries: 10
+
+  redis:
+    image: valkey/valkey:8
+    ports: ["127.0.0.1:6379:6379"]
+    volumes: [redis:/data]
+    healthcheck:
+      test: ["CMD", "valkey-cli", "ping"]
+      interval: 5s
+      retries: 10
+
+volumes:
+  postgres:
+  redis:

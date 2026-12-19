@@ -1,0 +1,40 @@
+node_modules/
+.turbo/
+dist/
+.next/
+.expo/
+.env
+.env.*
+.DS_Store
+coverage/
+*.tsbuildinfo
+**/.maestro/artifacts/
+
+# Documentation and hidden files stay local, except these shared ignore rules.
+*.[mM][dD]
+.*
+!.gitignore
+
+# Credentials, signing keys, and local secret stores.
+*.pem
+*.key
+*.p8
+*.p12
+*.pfx
+*.jks
+*.keystore
+*.mobileprovision
+credentials.json
+credentials.*.json
+service-account*.json
+serviceAccount*.json
+secrets/
+secrets.*
+*.secret
+*.secrets
+
+# Local logs and packaged mobile builds.
+*.log
+*.apk
+*.aab
+*.ipa
